@@ -41,28 +41,72 @@ To use this tool, you need to have Python 3 installed on your system. You also n
 
 ## Installation
 Clone this repository or download the ZIP file and extract it to a directory of your choice.
-Create a file named config.json in the same directory as wigle-bt and add your Wigle.net API key in the following format:
 
-{ "api_auth": "YOUR_API_KEY_HERE" }
+It is highly recommended to use a Python virtual environment. Open a terminal or command prompt in the directory where you extracted the files and run:
 
-Open a terminal or command prompt in the directory where you extracted the files and run the command:
+```bash
+python3 -m venv venv
+source venv/bin/activate  # On Windows, use: venv\Scripts\activate
+```
 
+Then, install the required Python libraries by running:
+
+```bash
 pip3 install -r requirements.txt
+```
 
-...to install the required Python libraries.
+You need a Wigle.net API key to use this tool. When you run the script for the first time, if `config.json` is missing, an interactive assistant will prompt you to enter your API key and will create the configuration file for you automatically.
+
+Alternatively, you can manually create a `config.json` file in the same directory based on the provided `config.json.example` template.
 
 ## Usage
+
+### Interactive Mode
 Open a terminal or command prompt in the directory where you extracted the files.
 
 Run the command:
 
+```bash
 python3 Wigle-BT.py
+```
 
 Choose option 1 to get the location of a bluetooth device.
 
 Enter the MAC address of the bluetooth device when prompted.
 
 The tool will display the latitude and longitude of the bt device's location.
+
+### Command-Line Mode
+You can also use the tool with command-line parameters for automation and scripting:
+
+```bash
+python3 Wigle-BT.py --mac <MAC_ADDRESS> --output <OUTPUT_FORMAT>
+```
+
+**Parameters:**
+- `--mac`: The MAC address of the Bluetooth device (e.g., `AA:BB:CC:DD:EE:FF`)
+- `--output`: Output format(s), comma-separated. Available formats:
+  - `full-coordinate`: Display coordinates as `(latitude, longitude)`
+  - `latitude`: Display only the latitude value
+  - `longitude`: Display only the longitude value
+  - `google-maps`: Display Google Maps URL with coordinates
+
+**Examples:**
+
+Get Google Maps URL:
+```bash
+python3 Wigle-BT.py --mac AA:BB:CC:DD:EE:FF --output google-maps
+```
+
+Get latitude and longitude separately:
+```bash
+python3 Wigle-BT.py --mac AA:BB:CC:DD:EE:FF --output latitude,longitude
+```
+
+Get all available output formats:
+```bash
+python3 Wigle-BT.py --mac AA:BB:CC:DD:EE:FF --output full-coordinate,latitude,longitude,google-maps
+```
 
 ## License
 This tool is licensed under the MIT license. See the LICENSE file for more information.
